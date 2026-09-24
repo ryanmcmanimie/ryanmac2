@@ -8,7 +8,7 @@ This is a Next.js web application using Prismic as the headless CMS.
 ## Tech Stack
 
 - **Framework**: Next.js (App Router)
-- **CMS**: Prismic
+- **CMS**: Prismic (Type Builder + Prismic CLI; Slice Machine is removed)
 - **Styling**: <!-- Tailwind / CSS Modules / etc. -->
 - **Deployment**: <!-- Vercel / etc. -->
 
@@ -22,8 +22,9 @@ This is a Next.js web application using Prismic as the headless CMS.
 ├── components/             # React components
 ├── lib/                    # Utilities and clients
 │   └── prismic.ts          # Prismic client setup
-├── slices/                 # Prismic Slice components (if using Slice Machine)
-├── prismicio.ts            # Prismic configuration
+├── slices/                 # Prismic slice models and components (managed by the Prismic CLI)
+├── prismicio.ts            # Prismic client (reads prismic.config.json)
+├── prismic.config.json     # Repository name, slice libraries, routes
 └── .env.local              # Environment variables
 ```
 

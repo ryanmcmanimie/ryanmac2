@@ -1,57 +1,57 @@
 {
-  "id": "glass_hero",
-  "type": "SharedSlice",
-  "name": "GlassHero",
   "description": "A full-height hero section with fractal glass WebGL effect",
+  "id": "glass_hero",
+  "name": "GlassHero",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
-      "docURL": "...",
-      "version": "initial",
       "description": "Default variation",
-      "imageUrl": "",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "Default",
       "primary": {
         "background_image_desktop": {
-          "type": "Image",
           "config": {
-            "label": "Background Image (Desktop)",
             "constraint": {
-              "width": 3840,
-              "height": 2160
+              "height": 2160,
+              "width": 3840
             },
+            "label": "Background Image (Desktop)",
             "thumbnails": []
-          }
+          },
+          "type": "Image"
         },
         "background_image_mobile": {
-          "type": "Image",
           "config": {
-            "label": "Background Image (Mobile)",
             "constraint": {
-              "width": 1440,
-              "height": 2560
+              "height": 2560,
+              "width": 1440
             },
+            "label": "Background Image (Mobile)",
             "thumbnails": []
-          }
+          },
+          "type": "Image"
         },
         "headline": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": false,
             "label": "Headline",
             "placeholder": "Enter headline text",
-            "allowTargetBlank": false,
             "single": "strong"
-          }
+          },
+          "type": "StructuredText"
         },
         "tagline": {
-          "type": "Text",
           "config": {
             "label": "Tagline",
             "placeholder": "Optional tagline or credit"
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

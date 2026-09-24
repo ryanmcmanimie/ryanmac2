@@ -4,27 +4,21 @@ import {
   type Route,
 } from "@prismicio/client";
 import { enableAutoPreviews } from "@prismicio/next";
-import sm from "../slicemachine.config.json";
+import prismicConfig from "../prismic.config.json";
 
 /**
  * The project's Prismic repository name.
  */
 export const repositoryName =
-  process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT || sm.repositoryName;
+  process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT || prismicConfig.repositoryName;
 
 /**
  * A list of Route Resolver objects that define how a document's `url` field is resolved.
+ * Routes live in `prismic.config.json`, which the Prismic CLI keeps in sync with page types.
  *
  * {@link https://prismic.io/docs/route-resolver#route-resolver}
  */
-const routes: Route[] = [
-  { type: "home", path: "/" },
-  { type: "about", path: "/about" },
-  { type: "services", path: "/services" },
-  { type: "service", path: "/services/:uid" },
-  { type: "blog_post", path: "/blog/:uid" },
-  { type: "project", path: "/projects/:uid" },
-];
+const routes: Route[] = prismicConfig.routes;
 
 /**
  * Creates a Prismic client for the project's repository. The client is used to

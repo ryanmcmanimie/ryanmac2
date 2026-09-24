@@ -1,37 +1,37 @@
 {
-  "id": "about_duo",
-  "type": "SharedSlice",
-  "name": "AboutDuo",
   "description": "About Me / Ai section with animated tab switching",
+  "id": "about_duo",
+  "name": "AboutDuo",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
-      "docURL": "...",
-      "version": "initial",
       "description": "Default variation",
-      "imageUrl": "",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "Default",
       "primary": {
         "about_me": {
-          "type": "StructuredText",
           "config": {
-            "label": "About Me",
-            "placeholder": "Enter About Me content",
             "allowTargetBlank": true,
-            "multi": "paragraph,strong,em,hyperlink"
-          }
+            "label": "About Me",
+            "multi": "paragraph,strong,em,hyperlink",
+            "placeholder": "Enter About Me content"
+          },
+          "type": "StructuredText"
         },
         "about_ai": {
-          "type": "StructuredText",
           "config": {
-            "label": "About Ai",
-            "placeholder": "Enter About Ai content",
             "allowTargetBlank": true,
-            "multi": "paragraph,strong,em,hyperlink"
-          }
+            "label": "About Ai",
+            "multi": "paragraph,strong,em,hyperlink",
+            "placeholder": "Enter About Ai content"
+          },
+          "type": "StructuredText"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

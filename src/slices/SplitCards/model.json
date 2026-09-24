@@ -1,72 +1,72 @@
 {
-  "id": "split_cards",
-  "type": "SharedSlice",
-  "name": "SplitCards",
   "description": "Split card scroll animation with flip effect",
+  "id": "split_cards",
+  "name": "SplitCards",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
-      "docURL": "...",
-      "version": "initial",
       "description": "Default variation",
-      "imageUrl": "",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "Default",
       "primary": {
         "header": {
-          "type": "StructuredText",
           "config": {
             "label": "Header",
             "placeholder": "Enter section header",
             "single": "strong,em"
-          }
+          },
+          "type": "StructuredText"
         },
         "cards": {
-          "type": "Group",
           "config": {
-            "label": "Cards",
             "fields": {
               "image": {
-                "type": "Image",
                 "config": {
-                  "label": "Card Image",
                   "constraint": {
-                    "width": 800,
-                    "height": 1120
+                    "height": 1120,
+                    "width": 800
                   },
+                  "label": "Card Image",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "label": {
-                "type": "Text",
                 "config": {
                   "label": "Label",
                   "placeholder": "e.g., ( 01 )"
-                }
+                },
+                "type": "Text"
               },
               "description": {
-                "type": "Text",
                 "config": {
                   "label": "Description",
                   "placeholder": "Card back description"
-                }
+                },
+                "type": "Text"
               },
               "background_color": {
-                "type": "Color",
                 "config": {
                   "label": "Background Color"
-                }
+                },
+                "type": "Color"
               },
               "text_color": {
-                "type": "Color",
                 "config": {
                   "label": "Text Color"
-                }
+                },
+                "type": "Color"
               }
-            }
-          }
+            },
+            "label": "Cards"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

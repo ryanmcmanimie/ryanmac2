@@ -1,8 +1,11 @@
-# Slice Machine Reference
+# Slices Reference (Type Builder + Prismic CLI)
 
-Create, update, and manage Prismic slices without MCP tools.
+This project uses the Prismic **Type Builder** and the **Prismic CLI**. Slice Machine was removed in September 2026.
 
-> **Note:** Slice Machine is typically already running—it starts concurrently with `npm run dev`. Check http://localhost:9999 before trying to start it manually.
+> **Rules:**
+> - Never hand-edit `model.json`, `customtypes/*/index.json`, `src/slices/index.ts`, or `prismicio-types.d.ts`. Use CLI commands or the Type Builder.
+> - Run every CLI command with `npx prismic`, and check `npx prismic <command> --help` before guessing syntax.
+> - Commit model changes in git before running `push` or `pull`. The CLI checks git history.
 
 ---
 
@@ -10,15 +13,19 @@ Create, update, and manage Prismic slices without MCP tools.
 
 ```
 src/slices/{SliceName}/
-├── model.json      # Slice model definition
-├── mocks.json      # Mock data for development
-└── index.tsx       # Component implementation
+├── model.json      # Slice model (managed by the CLI)
+├── index.tsx       # Component implementation (bootstrapped by the CLI, then edited by hand)
+└── mocks.json      # Legacy Slice Machine mock data (unused; mock content is now entered in the Type Builder simulator)
 
+src/slices/index.ts       # Slice registry (generated: `npx prismic gen slice-index`)
 customtypes/{type}/
-└── index.json      # Custom type with slice zone
+└── index.json            # Page/custom type models (managed by the CLI)
 
-slicemachine.config.json  # Config pointing to slice libraries
+prismic.config.json       # Repository name, slice libraries, and route resolvers
+prismicio-types.d.ts      # Generated types (`npx prismic gen types`)
 ```
+
+Routes live in `prismic.config.json` and are read by `src/prismicio.ts`. Edit that file directly to change a route; there is no route command.
 
 ---
 
@@ -252,78 +259,6 @@ Why: Developers control heading hierarchy, not editors.
 
 ---
 
-## Mock Data (mocks.json)
-
-Array of mock objects, one per variation:
-
-```json
-[
-  {
-    "__TYPE__": "SharedSliceContent",
-    "variation": "default",
-    "primary": {
-      "title": {
-        "__TYPE__": "StructuredTextContent",
-        "value": [
-          {
-            "type": "heading1",
-            "content": { "text": "Welcome to Our Site" }
-          }
-        ]
-      },
-      "description": {
-        "__TYPE__": "StructuredTextContent",
-        "value": [
-          {
-            "type": "paragraph",
-            "content": { "text": "This is a sample description." }
-          }
-        ]
-      },
-      "image": {
-        "__TYPE__": "ImageContent",
-        "origin": {
-          "id": "main",
-          "url": "https://images.unsplash.com/photo-xxx",
-          "width": 1920,
-          "height": 1080
-        },
-        "url": "https://images.unsplash.com/photo-xxx?w=1920&h=1080",
-        "width": 1920,
-        "height": 1080,
-        "edit": {
-          "zoom": 1,
-          "crop": { "x": 0, "y": 0 },
-          "background": "transparent"
-        },
-        "alt": "Description",
-        "thumbnails": {}
-      },
-      "tagline": {
-        "__TYPE__": "FieldContent",
-        "value": "Your tagline here",
-        "type": "Text"
-      }
-    },
-    "items": []
-  }
-]
-```
-
-### Mock Field Types
-
-| Field Type | Mock Structure |
-|------------|----------------|
-| Text | `{ "__TYPE__": "FieldContent", "value": "text", "type": "Text" }` |
-| StructuredText | `{ "__TYPE__": "StructuredTextContent", "value": [blocks] }` |
-| Image | `{ "__TYPE__": "ImageContent", "origin": {...}, "url": "...", ... }` |
-| Link | `{ "__TYPE__": "LinkContent", "value": { "link_type": "Web", "url": "..." } }` |
-| Boolean | `{ "__TYPE__": "FieldContent", "value": true, "type": "Boolean" }` |
-| Number | `{ "__TYPE__": "FieldContent", "value": 42, "type": "Number" }` |
-| Select | `{ "__TYPE__": "FieldContent", "value": "Option", "type": "Select" }` |
-
----
-
 ## Component Implementation (Next.js + Tailwind)
 
 ### Imports
@@ -411,68 +346,27 @@ if (isFilled.link(slice.primary.button)) { ... }
 
 ---
 
-## Register Slice to Custom Type
-
-Edit `customtypes/{type}/index.json`:
-
-```json
-{
-  "json": {
-    "Main": {
-      "slices": {
-        "type": "Slices",
-        "fieldset": "Slice Zone",
-        "config": {
-          "choices": {
-            "existing_slice": { "type": "SharedSlice" },
-            "new_slice_id": { "type": "SharedSlice" }
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-Add the slice's snake_case ID to `choices`.
-
----
-
 ## Workflow
 
-1. **Create directory:** `src/slices/{SliceName}/`
-2. **Write model.json:** Define fields and variations
-3. **Write mocks.json:** Create mock data for each variation
-4. **Write index.tsx:** Implement the component
-5. **Register in custom type:** Add slice ID to custom type's slice zone (`customtypes/{type}/index.json`)
-6. **Register in SliceZone:** Add to `src/slices/index.ts` components export
-7. **Regenerate types:** `npx prismic-ts-codegen`
+1. **Create the slice:** `npx prismic slice create` (see `--help`), or build it in the Type Builder and run `npx prismic pull`.
+2. **Add fields:** `npx prismic field add` for each field. Use `npx prismic slice add-variation` for variations.
+3. **Connect to a page type:** `npx prismic slice connect` adds it to the type's slice zone.
+4. **Implement the component:** Edit `src/slices/{SliceName}/index.tsx`.
+5. **Regenerate:** `npx prismic gen types` and `npx prismic gen slice-index` if the CLI did not already.
+6. **Commit, then push:** Commit in git, then `npx prismic push`.
+
+Use `npx prismic status` to compare local and remote models at any time.
 
 ---
 
 ## Critical Gotchas
 
-### SliceZone Registration (Step 6)
+### Missing Slice Component
 
 **If you see:** `Could not find a component for slice type "slice_name"`
 
-**You forgot to register the slice in `src/slices/index.ts`:**
+Regenerate the registry with `npx prismic gen slice-index`. Do not edit `src/slices/index.ts` by hand.
 
-```ts
-import dynamic from "next/dynamic";
+### Pull Overwrites Local Models
 
-export const components = {
-  // ... existing slices
-  my_new_slice: dynamic(() => import("./MyNewSlice")),
-};
-```
-
-The slice ID must be snake_case and match the `id` in model.json.
-
-### Type Generation May Fail
-
-`npx prismic-ts-codegen` sometimes doesn't pick up new slices. If types are missing:
-
-1. Manually add the slice types to `prismicio-types.d.ts`
-2. Add the slice to the `HomeDocumentDataSlicesSlice` union (or relevant custom type)
-3. Add to the `Content` namespace exports at the bottom
+`npx prismic pull` treats Prismic as the source of truth. Uncommitted local model edits are lost. Commit or push first.

@@ -1,0 +1,14 @@
+{
+  "repositoryName": "ryanmac",
+  "libraries": [
+    "./src/slices"
+  ],
+  "routes": [
+    { "type": "home", "path": "/" },
+    { "type": "about", "path": "/about" },
+    { "type": "services", "path": "/services" },
+    { "type": "service", "path": "/services/:uid" },
+    { "type": "blog_post", "path": "/blog/:uid" },
+    { "type": "project", "path": "/projects/:uid" }
+  ]
+}

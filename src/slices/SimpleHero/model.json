@@ -1,26 +1,26 @@
 {
-  "id": "simple_hero",
-  "type": "SharedSlice",
-  "name": "SimpleHero",
   "description": "A simple hero section with large header text in the bottom corner",
+  "id": "simple_hero",
+  "name": "SimpleHero",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
-      "docURL": "...",
-      "version": "initial",
       "description": "Default variation",
-      "imageUrl": "",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "name": "Default",
       "primary": {
         "header": {
-          "type": "StructuredText",
           "config": {
             "label": "Header",
             "placeholder": "Hero header text",
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         }
-      }
+      },
+      "version": "initial"
     }
   ]
 }

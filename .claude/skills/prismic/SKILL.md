@@ -45,7 +45,7 @@ Load these on-demand based on what you're working on:
 | `reference/api-patterns.md` | Making API calls, authentication, error handling |
 | `reference/translation.md` | Multi-language documents, span rebuilding |
 | `reference/nextjs.md` | @prismicio/client setup, rendering components |
-| `reference/slice-machine.md` | Creating/updating slices (models, mocks, components) |
+| `reference/slices.md` | Creating/updating slices via the Prismic CLI (models, components) |
 
 ---
 
@@ -61,7 +61,7 @@ When you discover errors, edge cases, or better patterns:
 | API behavior, rate limits, auth | `reference/api-patterns.md` |
 | Translation/multi-language | `reference/translation.md` |
 | Next.js integration | `reference/nextjs.md` |
-| Slice models, mocks, components | `reference/slice-machine.md` |
+| Slice models, components, CLI workflow | `reference/slices.md` |
 
 This keeps knowledge where it's used. The skill improves over time.
 

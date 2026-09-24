@@ -53,3 +53,10 @@ ScrollTrigger.create({
 ---
 
 <!-- Your gotchas here -->
+
+## Prismic: Slice Machine removed (2026-09-24)
+- The project migrated from Slice Machine to the Type Builder + Prismic CLI via `npx prismic init`.
+- Config is `prismic.config.json`; routes live there and `src/prismicio.ts` reads them.
+- `npm run dev` no longer starts Slice Machine. Model changes go through `npx prismic` commands or the Type Builder, never by hand-editing model JSON.
+- `src/slices/*/mocks.json` are legacy and unused.
+
