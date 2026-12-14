@@ -1,17 +1,23 @@
 import { FC } from "react";
-import { Content, asText } from "@prismicio/client";
+import { Content, asText, isFilled } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import { GlassHero as GlassHeroComponent } from "@/components/GlassHero";
 
 export type GlassHeroProps = SliceComponentProps<Content.GlassHeroSlice>;
 
-// Local override: the hero background is pinned to /images/ryan2.png and
-// intentionally ignores the slice's background_image_* fields, so editing them
-// in Prismic has no effect until this override is removed.
-const HERO_IMAGE = "/images/ryan2.png";
-
 const GlassHero: FC<GlassHeroProps> = ({ slice }) => {
-  const { headline, tagline } = slice.primary;
+  if (!slice.primary) return null;
+  const { background_image_desktop, background_image_mobile, headline, tagline } =
+    slice.primary;
+
+  // Prismic images win. An empty mobile field falls back to the desktop image,
+  // and the component falls back to its local default when both are empty.
+  const desktopImage = isFilled.image(background_image_desktop)
+    ? background_image_desktop.url
+    : undefined;
+  const mobileImage = isFilled.image(background_image_mobile)
+    ? background_image_mobile.url
+    : desktopImage;
 
   return (
     <section
@@ -19,8 +25,8 @@ const GlassHero: FC<GlassHeroProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
     >
       <GlassHeroComponent
-        desktopImage={HERO_IMAGE}
-        mobileImage={HERO_IMAGE}
+        desktopImage={desktopImage}
+        mobileImage={mobileImage}
         headline={headline ? asText(headline) : undefined}
         tagline={tagline ?? undefined}
       />
