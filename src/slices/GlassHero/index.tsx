@@ -5,8 +5,13 @@ import { GlassHero as GlassHeroComponent } from "@/components/GlassHero";
 
 export type GlassHeroProps = SliceComponentProps<Content.GlassHeroSlice>;
 
+// Local override: the hero background is pinned to /images/ryan2.png and
+// intentionally ignores the slice's background_image_* fields, so editing them
+// in Prismic has no effect until this override is removed.
+const HERO_IMAGE = "/images/ryan2.png";
+
 const GlassHero: FC<GlassHeroProps> = ({ slice }) => {
-  const { background_image_desktop, background_image_mobile, headline, tagline } = slice.primary;
+  const { headline, tagline } = slice.primary;
 
   return (
     <section
@@ -14,8 +19,8 @@ const GlassHero: FC<GlassHeroProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
     >
       <GlassHeroComponent
-        desktopImage={background_image_desktop?.url ?? undefined}
-        mobileImage={background_image_mobile?.url ?? undefined}
+        desktopImage={HERO_IMAGE}
+        mobileImage={HERO_IMAGE}
         headline={headline ? asText(headline) : undefined}
         tagline={tagline ?? undefined}
       />

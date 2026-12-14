@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
 import * as THREE from "three";
 import { vertexShader, fragmentShader } from "./shaders";
 import { LogoMarquee } from "@/components/LogoMarquee";
@@ -44,6 +45,8 @@ export function GlassHero({
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const frameRef = useRef<number>(0);
   const lastWidthRef = useRef<number>(0);
+  const taglineRuleRef = useRef<HTMLDivElement>(null);
+  const taglineTextRef = useRef<HTMLParagraphElement>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [fixedHeight, setFixedHeight] = useState<number | null>(null);
 
@@ -231,6 +234,39 @@ export function GlassHero({
     };
   }, [isMobile]);
 
+  // Tagline build-in: the rule grows from its midpoint out to the tagline's full
+  // height, then the copy slides out from behind it. The copy sits in an
+  // overflow-hidden wrapper butted against the rule, so it reads as emerging
+  // from the rule itself rather than sliding in from the viewport edge.
+  useLayoutEffect(() => {
+    const rule = taglineRuleRef.current;
+    const text = taglineTextRef.current;
+    if (!rule || !text) return;
+
+    // The markup ships collapsed, so reduced motion must snap it open rather
+    // than simply skipping the timeline.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(rule, { scaleY: 1 });
+      gsap.set(text, { x: 0, xPercent: 0 });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.set(rule, { scaleY: 0, transformOrigin: "center center" });
+      // x is zeroed explicitly: GSAP parses the inline translateX(-100%) into a
+      // px-based x, which would otherwise stack under the xPercent tween and
+      // leave the copy parked off-screen.
+      gsap.set(text, { x: 0, xPercent: -100 });
+
+      gsap
+        .timeline({ delay: 0.35 })
+        .to(rule, { scaleY: 1, duration: 1, ease: "power3.out" })
+        .to(text, { xPercent: 0, duration: 0.7, ease: "power3.out" }, "-=0.05");
+    });
+
+    return () => ctx.revert();
+  }, [tagline]);
+
   const marqueeHeight = 75;
   const mobileMarqueeHeight = Math.round(marqueeHeight * 0.75);
   const currentMarqueeHeight = isMobile ? mobileMarqueeHeight : marqueeHeight;
@@ -265,12 +301,33 @@ export function GlassHero({
 
       {/* Hero content overlay - positioned above the marquee */}
       <div
-        className="absolute left-0 w-full p-5 sm:p-8 flex flex-col-reverse items-start gap-20 bottom-[var(--mobile-marquee)] md:bottom-[var(--desktop-marquee)]"
+        className="absolute left-0 w-full p-5 sm:p-8 flex flex-col-reverse items-start gap-6 bottom-[var(--mobile-marquee)] md:bottom-[var(--desktop-marquee)]"
       >
         <h1 className="font-light font-serif w-3/5 max-md:w-full text-white text-8xl max-md:text-6xl tracking-tight leading-none">
           {headline}
         </h1>
-        {tagline && <p className="text-white font-medium">{tagline}</p>}
+        {tagline && (
+          <div className="flex items-stretch">
+            {/* Initial hidden state is inline so the server-rendered markup
+                paints it already collapsed — otherwise the tagline flashes in
+                its final position before hydration runs the timeline. */}
+            <div
+              ref={taglineRuleRef}
+              className="w-px shrink-0 bg-white/70"
+              style={{ transform: "scaleY(0)" }}
+              aria-hidden="true"
+            />
+            <div className="overflow-hidden">
+              <p
+                ref={taglineTextRef}
+                className="max-w-100 pl-4 text-white/70 font-medium"
+                style={{ transform: "translateX(-100%)" }}
+              >
+                {tagline}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

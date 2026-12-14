@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/providers": ["../src/providers/index.ts"],
+      "@/components/HongKongClock": ["../src/components/HongKongClock.tsx"],
+      "@/*": ["../src/*"],
+      "next/image": ["./shims/next-image.tsx"]
+    }
+  }
+}

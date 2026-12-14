@@ -1,0 +1,18 @@
+/* Helvetica Neue LT Pro Extended + Condensed - the families next/font/local
+   wires up in src/fonts/index.ts, re-declared for use outside Next.js. */
+@font-face { font-family: "Helvetica Neue LT Pro Ex"; src: url("../public/fonts/HelveticaNeueLTProLtEx.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Ex"; src: url("../public/fonts/HelveticaNeueLTProLtExO.otf") format("opentype"); font-weight: 300; font-style: oblique; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Ex"; src: url("../public/fonts/HelveticaNeueLTProEx.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Ex"; src: url("../public/fonts/HelveticaNeueLTProExO.otf") format("opentype"); font-weight: 400; font-style: oblique; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Ex"; src: url("../public/fonts/HelveticaNeueLTProMdEx.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Ex"; src: url("../public/fonts/HelveticaNeueLTProMdExO.otf") format("opentype"); font-weight: 500; font-style: oblique; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Ex"; src: url("../public/fonts/HelveticaNeueLTProBdEx.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Ex"; src: url("../public/fonts/HelveticaNeueLTProBdExO.otf") format("opentype"); font-weight: 700; font-style: oblique; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Cn"; src: url("../public/fonts/HelveticaNeueLTProLtCn.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Cn"; src: url("../public/fonts/HelveticaNeueLTProLtCnO.otf") format("opentype"); font-weight: 300; font-style: oblique; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Cn"; src: url("../public/fonts/HelveticaNeueLTProCn.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Cn"; src: url("../public/fonts/HelveticaNeueLTProCnO.otf") format("opentype"); font-weight: 400; font-style: oblique; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Cn"; src: url("../public/fonts/HelveticaNeueLTProMdCn.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Cn"; src: url("../public/fonts/HelveticaNeueLTProMdCnO.otf") format("opentype"); font-weight: 500; font-style: oblique; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Cn"; src: url("../public/fonts/HelveticaNeueLTProBdCn.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Neue LT Pro Cn"; src: url("../public/fonts/HelveticaNeueLTProBdCnO.otf") format("opentype"); font-weight: 700; font-style: oblique; font-display: swap; }

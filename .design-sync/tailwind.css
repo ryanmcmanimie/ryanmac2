@@ -1,0 +1,52 @@
+/* design-sync stylesheet source - compiled by .design-sync/build-css.mjs into
+   .design-sync/.cache/ds.css (cfg.cssEntry). It is the site's own globals.css
+   plus: font-family variables next/font normally injects, named aliases for the
+   palette the components hard-code, and a safelist so the Claude Design agent
+   can compose layouts from common utilities that the site itself never used. */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap");
+@import "../src/app/globals.css";
+
+@source "../src/components";
+@source "../src/slices";
+@source "../src/app";
+@source "./previews";
+
+:root {
+  --font-instrument-sans: "Instrument Sans";
+  --font-instrument-serif: "Instrument Serif";
+  --font-helvetica: "Helvetica Neue LT Pro Ex";
+  --font-helvetica-cn: "Helvetica Neue LT Pro Cn";
+}
+
+/* Named palette aliases - same values the components use as arbitrary hexes. */
+@theme {
+  --color-ink: #171717;       /* main dark canvas */
+  --color-coal: #141414;      /* portfolio bg; dark text on light sections */
+  --color-night: #0f0f0f;     /* menu overlay */
+  --color-dim: #4a4a4a;       /* inactive items on dark */
+  --color-muted: #5f5f5f;     /* meta / tags / clock */
+  --color-paper: #f5f5f5;     /* light sections */
+  --color-signal: #fe0100;    /* redact block red */
+  --color-brick: #ce2017;     /* card red */
+  --ease-hop: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Safelist: utilities the design agent is likely to reach for. */
+@source inline("{sm:,md:,lg:,}{p,px,py,pt,pb,pl,pr,m,mx,my,mt,mb,ml,mr,gap,gap-x,gap-y,space-y,space-x}-{0,0.5,1,1.5,2,3,4,5,6,8,10,12,14,16,20,24,28,32,40,48}");
+@source inline("{sm:,md:,lg:,}{w,h,min-h,max-w,size}-{full,screen,auto,fit,1/2,1/3,2/3,1/4,3/4,2/5,3/5,4/5,xs,sm,md,lg,xl,2xl,3xl,4xl,5xl,6xl,7xl,dvh,svh}");
+@source inline("{sm:,md:,lg:,}{flex,grid,block,inline-block,inline-flex,hidden,contents}");
+@source inline("{sm:,md:,lg:,}{flex-row,flex-col,flex-wrap,flex-1,flex-none,shrink-0,grow,items-start,items-center,items-end,items-baseline,justify-start,justify-center,justify-end,justify-between,self-start,self-center,self-end}");
+@source inline("{sm:,md:,lg:,}{grid-cols,col-span}-{1,2,3,4,5,6,12}");
+@source inline("{sm:,md:,lg:,}text-{xs,sm,base,lg,xl,2xl,3xl,4xl,5xl,6xl,7xl,8xl,9xl,left,center,right}");
+@source inline("font-{serif,sans,condensed,mono,light,extralight,normal,medium,semibold,bold,black}");
+@source inline("{uppercase,lowercase,italic,not-italic,antialiased,underline,no-underline,truncate}");
+@source inline("tracking-{tighter,tight,normal,wide,wider,widest,[0.2em]}");
+@source inline("leading-{none,tight,snug,normal,relaxed,loose}");
+@source inline("{hover:,}{bg,text,border}-{green,ink,coal,night,dim,muted,paper,signal,brick,black,white,transparent,neutral-100,neutral-400,green-100,green-200}");
+@source inline("{hover:,}{bg,text,border}-{black,white,ink,coal}/{10,20,30,40,50,60,70,80,90}");
+@source inline("{rounded,rounded-sm,rounded-md,rounded-lg,rounded-full,rounded-none,border,border-t,border-b,border-l,border-r}");
+@source inline("{relative,absolute,fixed,sticky,inset-0,top-0,bottom-0,left-0,right-0,z-10,z-20,overflow-hidden,object-cover,object-top,aspect-video,aspect-square}");
+@source inline("{opacity}-{0,20,25,30,40,50,60,70,80,90,100}");
+@source inline("{hover:,}{opacity-60,opacity-100,scale-102,scale-105,scale-110}");
+@source inline("{transition,transition-all,transition-colors,transition-opacity,transition-transform,duration-300,duration-500,duration-700,ease-hop,ease-spring,backdrop-blur-sm,grayscale,mix-blend-overlay,mix-blend-difference}");

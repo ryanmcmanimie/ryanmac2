@@ -1,0 +1,64 @@
+{
+  "projectId": "5dfe24c9-4579-4dd6-a735-eb9fe2589e3b",
+  "shape": "package",
+  "pkg": "ryanmac2",
+  "globalName": "RyanMac",
+  "entry": ".design-sync/entry.ts",
+  "buildCmd": "node .design-sync/build-css.mjs",
+  "tsconfig": ".design-sync/tsconfig.json",
+  "cssEntry": ".design-sync/.cache/ds.css",
+  "extraFonts": [
+    ".design-sync/fonts.css"
+  ],
+  "runtimeFontPrefixes": [
+    "Instrument"
+  ],
+  "componentSrcMap": {
+    "AnimatedHamburgerButton": "src/components/AnimatedHamburger.tsx",
+    "HongKongClock": "src/components/HongKongClock.tsx",
+    "Footer": "src/components/Footer.tsx",
+    "RedactText": "src/components/RedactText/RedactText.tsx",
+    "AngledDivider": "src/components/ContactSection/AngledDivider.tsx",
+    "ContactForm": "src/components/ContactSection/ContactForm.tsx",
+    "TestimonialSlider": "src/components/ContactSection/TestimonialSlider.tsx",
+    "LogoMarquee": "src/components/LogoMarquee/LogoMarquee.tsx",
+    "LogosProvider": "src/providers/LogosProvider.tsx"
+  },
+  "dtsPropsFor": {
+    "AnimatedHamburgerButton": "/** Open state: false = three bars (short bottom bar), true = X. */ isOpen: boolean; onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void; className?: string;",
+    "HongKongClock": "className?: string;",
+    "Footer": "",
+    "RedactText": "/** Text or a single element (e.g. <h2>/<p>) whose lines get the redact reveal. */ children: React.ReactNode; /** true = play when scrolled into view (top 90%); false = play on mount. Default true. */ animateOnScroll?: boolean; /** Seconds before the reveal starts. Default 0. */ delay?: number; /** Wipe block color. Default \"#000\"; the site uses \"#fe0100\" on light sections. */ blockColor?: string; /** Seconds between lines. Default 0.15. */ stagger?: number; /** Seconds per wipe. Default 0.75. */ duration?: number;",
+    "AngledDivider": "",
+    "ContactForm": "",
+    "TestimonialSlider": "testimonials: Array<{ id: number; name: string; position: string; company: string; /** Plain-text quote. */ quote: string; /** Portrait image URL (rendered grayscale, object-top). */ portrait: string; /** Optional Prismic rich text; <strong> spans render bold mint green. */ quoteRichText?: unknown; quoteShortRichText?: unknown; }>;",
+    "LogoMarquee": "/** Desktop height in px. Default 200. */ height?: number;",
+    "LogosProvider": "children: React.ReactNode; /** Logos document; LogoMarquee reads data.logos[].logo. */ logos: { data: { logos: Array<{ logo: { url: string; alt?: string | null; dimensions?: { width: number; height: number } } }> } } | null;"
+  },
+  "overrides": {
+    "ContactForm": {
+      "cardMode": "column"
+    },
+    "RedactText": {
+      "cardMode": "column"
+    },
+    "AngledDivider": {
+      "cardMode": "column"
+    },
+    "Footer": {
+      "cardMode": "column"
+    },
+    "HongKongClock": {
+      "cardMode": "column"
+    },
+    "LogoMarquee": {
+      "cardMode": "column"
+    },
+    "TestimonialSlider": {
+      "cardMode": "single",
+      "viewport": "420x820"
+    }
+  },
+  "docsDir": ".design-sync/docs",
+  "readmeHeader": ".design-sync/conventions.md"
+}

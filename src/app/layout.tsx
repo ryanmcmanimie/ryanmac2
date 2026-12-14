@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ViewTransitions } from "next-view-transitions";
 import { PrismicPreview } from "@prismicio/next";
 import { createClient, repositoryName } from "@/prismicio";
-import { LenisProvider, LogosProvider } from "@/providers";
+import { LenisProvider, LogosProvider, ViewTransitionGuard } from "@/providers";
 import { PushMenuProvider } from "@/components/PushMenu";
 import { helveticaNeue, helveticaNeueCn, instrumentSans, instrumentSerif } from "@/fonts";
 import "./globals.css";
@@ -30,6 +30,7 @@ export default async function RootLayout({
     <ViewTransitions>
       <html lang="en">
         <body className={`${helveticaNeue.variable} ${helveticaNeueCn.variable} ${instrumentSans.variable} ${instrumentSerif.variable} text-base md:text-lg antialiased`}>
+          <ViewTransitionGuard />
           <LenisProvider>
             <LogosProvider logos={logos}>
               <PushMenuProvider navigation={navigation} settings={settings} reviews={reviews}>
