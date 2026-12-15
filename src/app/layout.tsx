@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ViewTransitions } from "next-view-transitions";
-import { PrismicPreview } from "@prismicio/next";
 import { createClient, repositoryName } from "@/prismicio";
 import { LenisProvider, LogosProvider } from "@/providers";
 import { PushMenuProvider } from "@/components/PushMenu";
+import PrismicPreviewGate from "@/components/PrismicPreviewGate";
 import { helveticaNeue, helveticaNeueCn, instrumentSans, instrumentSerif } from "@/fonts";
 import "./globals.css";
 
@@ -37,7 +37,7 @@ export default async function RootLayout({
               </PushMenuProvider>
             </LogosProvider>
           </LenisProvider>
-          <PrismicPreview repositoryName={repositoryName} />
+          <PrismicPreviewGate repositoryName={repositoryName} />
         </body>
       </html>
     </ViewTransitions>
